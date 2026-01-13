@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender BoBoiBoy - Terbaik!</title>
+    <style>
+        :root {
+            --primary-orange: #ff6600; /* Warna khas BoBoiBoy */
+            --dark-bg: #1a1a1a;
+            --light-text: #ffffff;
+            --accent-yellow: #ffcc00;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calendar-container {
+            background: #2a2a2a;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.3);
+            overflow: hidden;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .calendar-header {
+            background: var(--primary-orange);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .calendar-header h2 {
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: black;
+        }
+
+        .calendar-header p {
+            margin: 5px 0 0;
+            font-weight: bold;
+            color: white;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .day-name {
+            font-weight: bold;
+            color: var(--accent-yellow);
+            padding-bottom: 10px;
+            font-size: 0.8rem;
+        }
+
+        .day {
+            padding: 10px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .day:hover {
+            background: var(--primary-orange);
+            color: black;
+        }
+
+        .current-day {
+            background: var(--accent-yellow);
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.7rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <h2 id="monthName">Januari</h2>
+        <p id="yearName">2026</p>
+    </div>
+    
+    <div class="calendar-grid" id="calendarGrid">
+        <div class="day-name">MIN</div>
+        <div class="day-name">SEN</div>
+        <div class="day-name">SEL</div>
+        <div class="day-name">RAB</div>
+        <div class="day-name">KAM</div>
+        <div class="day-name">JUM</div>
+        <div class="day-name">SAB</div>
+        </div>
+
+    <div class="footer">
+        BoBoiBoy: Kuasa Elemental! ⚡🔥🌀
+    </div>
+</div>
+
+<script>
+    const calendarGrid = document.getElementById('calendarGrid');
+    const monthNameEl = document.getElementById('monthName');
+    const yearNameEl = document.getElementById('yearName');
+
+    const date = new Date();
+    const month = date.getMonth();
+    const year = date.getFullYear();
+    const today = date.getDate();
+
+    const months = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    monthNameEl.innerText = months[month];
+    yearNameEl.innerText = year;
+
+    // Cari hari pertama bulan ini
+    const firstDay = new Date(year, month, 1).getDay();
+    // Cari jumlah hari dalam bulan ini
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    // Isi ruang kosong sebelum tanggal 1
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement('div');
+        calendarGrid.appendChild(emptyDiv);
+    }
+
+    // Isi tanggal
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayDiv = document.createElement('div');
+        dayDiv.classList.add('day');
+        dayDiv.innerText = day;
+
+        if (day === today) {
+            dayDiv.classList.add('current-day');
+        }
+
+        calendarGrid.appendChild(dayDiv);
+    }
+</script>
+
+</body>
+</html>
